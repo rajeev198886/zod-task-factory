@@ -1,0 +1,108 @@
+{
+  "task": "iso-week",
+  "passed": true,
+  "gates": [
+    {
+      "name": "schema",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "novelty",
+      "passed": true,
+      "detail": "3 absence checks"
+    },
+    {
+      "name": "scope",
+      "passed": true,
+      "detail": "kind=feature"
+    },
+    {
+      "name": "anchors",
+      "passed": true,
+      "detail": "13 edits across 10 files"
+    },
+    {
+      "name": "solvability",
+      "passed": true,
+      "detail": "4 new identifiers all specified"
+    },
+    {
+      "name": "no_leak",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fail_before",
+      "passed": true,
+      "detail": "42 failing, classes={\"missing_api\":28,\"type_error\":14}",
+      "ms": 77578
+    },
+    {
+      "name": "pass_after",
+      "passed": true,
+      "detail": "42/42 (incl. typecheck + compile-mode projects)",
+      "ms": 21638
+    },
+    {
+      "name": "flaky",
+      "passed": true,
+      "detail": "2 consecutive green runs"
+    },
+    {
+      "name": "regression",
+      "passed": true,
+      "detail": "1519/1519 tests in 12 files",
+      "ms": 44265,
+      "retried": []
+    },
+    {
+      "name": "lint",
+      "passed": true,
+      "detail": "biome lint clean"
+    },
+    {
+      "name": "size",
+      "passed": true,
+      "detail": "+101/-3 lines in 10 files, 14 hidden tests"
+    }
+  ],
+  "fail_before": {
+    "classes": {
+      "missing_api": 28,
+      "type_error": 14
+    },
+    "failed": 42,
+    "total": 42,
+    "names": [
+      "accepts well-formed week dates",
+      "rejects malformed shapes",
+      "week number range",
+      "week 53 only exists in 53-week years",
+      "week 53 rule also applies with a weekday and across the full calendar",
+      "weekday range",
+      "weekday option",
+      "issue shape and message",
+      "custom message",
+      "non-string input",
+      "class and format metadata",
+      "composes inside larger schemas",
+      "JSON Schema export carries a usable pattern",
+      "mini",
+      "src/v4/classic/tests/iso-week.test.ts accepts well-formed week dates",
+      "src/v4/classic/tests/iso-week.test.ts rejects malformed shapes",
+      "src/v4/classic/tests/iso-week.test.ts week number range",
+      "src/v4/classic/tests/iso-week.test.ts week 53 only exists in 53-week years",
+      "src/v4/classic/tests/iso-week.test.ts week 53 rule also applies with a weekday and across the full calendar",
+      "src/v4/classic/tests/iso-week.test.ts weekday range",
+      "src/v4/classic/tests/iso-week.test.ts weekday option",
+      "src/v4/classic/tests/iso-week.test.ts issue shape and message",
+      "src/v4/classic/tests/iso-week.test.ts custom message",
+      "src/v4/classic/tests/iso-week.test.ts non-string input",
+      "src/v4/classic/tests/iso-week.test.ts class and format metadata",
+      "src/v4/classic/tests/iso-week.test.ts composes inside larger schemas",
+      "src/v4/classic/tests/iso-week.test.ts JSON Schema export carries a usable pattern",
+      "src/v4/classic/tests/iso-week.test.ts mini"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "error-by-path": {
+    "error-by-path": 1,
+    "date-relative": 0.079,
+    "iso-week": 0.091,
+    "stringbool-trim-overlap": 0.05,
+    "array-unique": 0.122,
+    "object-at-least-one": 0.093
+  },
+  "date-relative": {
+    "error-by-path": 0.079,
+    "date-relative": 1,
+    "iso-week": 0.153,
+    "stringbool-trim-overlap": 0.114,
+    "array-unique": 0.359,
+    "object-at-least-one": 0.248
+  },
+  "iso-week": {
+    "error-by-path": 0.091,
+    "date-relative": 0.153,
+    "iso-week": 1,
+    "stringbool-trim-overlap": 0.074,
+    "array-unique": 0.142,
+    "object-at-least-one": 0.14
+  },
+  "stringbool-trim-overlap": {
+    "error-by-path": 0.05,
+    "date-relative": 0.114,
+    "iso-week": 0.074,
+    "stringbool-trim-overlap": 1,
+    "array-unique": 0.115,
+    "object-at-least-one": 0.17
+  },
+  "array-unique": {
+    "error-by-path": 0.122,
+    "date-relative": 0.359,
+    "iso-week": 0.142,
+    "stringbool-trim-overlap": 0.115,
+    "array-unique": 1,
+    "object-at-least-one": 0.297
+  },
+  "object-at-least-one": {
+    "error-by-path": 0.093,
+    "date-relative": 0.248,
+    "iso-week": 0.14,
+    "stringbool-trim-overlap": 0.17,
+    "array-unique": 0.297,
+    "object-at-least-one": 1
+  }
+}

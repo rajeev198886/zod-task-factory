@@ -1,0 +1,36 @@
+diff --git a/packages/zod/src/v4/core/api.ts b/packages/zod/src/v4/core/api.ts
+index 5b10d5ef..9c1aec34 100644
+--- a/packages/zod/src/v4/core/api.ts
++++ b/packages/zod/src/v4/core/api.ts
+@@ -1772,6 +1772,12 @@ export interface $ZodStringBoolParams extends TypeParams {
+    * @default `"insensitive"`
+    */
+   case?: "sensitive" | "insensitive" | undefined;
++  /**
++   * Strip surrounding whitespace before matching.
++   *
++   * @default false
++   */
++  trim?: boolean | undefined;
+ }
+ 
+ // @__NO_SIDE_EFFECTS__
+@@ -1794,6 +1800,10 @@ export function _stringbool(
+ 
+   const truthySet = new Set(truthyArray);
+   const falsySet = new Set(falsyArray);
++  for (const word of truthySet) {
++    if (falsySet.has(word))
++      throw new Error(`Ambiguous stringbool value ${JSON.stringify(word)}: listed in both truthy and falsy`);
++  }
+ 
+   const _Codec = Classes.Codec ?? schemas.$ZodCodec;
+   const _Boolean = Classes.Boolean ?? schemas.$ZodBoolean;
+@@ -1808,6 +1818,7 @@ export function _stringbool(
+     out: booleanSchema as any,
+     transform: ((input: string, payload: schemas.ParsePayload<string>) => {
+       let data: string = input;
++      if (params.trim) data = data.trim();
+       if (params.case !== "sensitive") data = data.toLowerCase();
+       if (truthySet.has(data)) {
+         return true;

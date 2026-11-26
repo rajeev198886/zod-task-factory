@@ -1,0 +1,43 @@
+diff --git a/packages/zod/src/v4/classic/external.ts b/packages/zod/src/v4/classic/external.ts
+index 95ee454a..0520c493 100644
+--- a/packages/zod/src/v4/classic/external.ts
++++ b/packages/zod/src/v4/classic/external.ts
+@@ -23,6 +23,7 @@ export {
+   prettifyError,
+   formatError,
+   flattenError,
++  errorsByPath,
+   TimePrecision,
+   util,
+   NEVER,
+diff --git a/packages/zod/src/v4/core/errors.ts b/packages/zod/src/v4/core/errors.ts
+index 11438186..071266e2 100644
+--- a/packages/zod/src/v4/core/errors.ts
++++ b/packages/zod/src/v4/core/errors.ts
+@@ -337,6 +337,14 @@ export function flattenError<T, U>(error: $ZodError<T>, mapper = (issue: $ZodIss
+   return { formErrors, fieldErrors };
+ }
+ 
++export function errorsByPath<T>(error: $ZodError<T>): Record<string, string[]>;
++export function errorsByPath<T, U>(error: $ZodError<T>, mapper: (issue: $ZodIssue) => U): Record<string, U[]>;
++export function errorsByPath<T, U>(error: $ZodError<T>, mapper = (issue: $ZodIssue) => issue.message as U) {
++  const byPath: Record<string, U[]> = {};
++  for (const issue of error.issues) node<U[]>(byPath, toDotPath(issue.path), () => []).push(mapper(issue));
++  return byPath;
++}
++
+ type _ZodFormattedError<T, U = string> = T extends [any, ...any[]]
+   ? { [K in keyof T]?: $ZodFormattedError<T[K], U> }
+   : T extends any[]
+diff --git a/packages/zod/src/v4/mini/external.ts b/packages/zod/src/v4/mini/external.ts
+index 8f41ffdd..842aa459 100644
+--- a/packages/zod/src/v4/mini/external.ts
++++ b/packages/zod/src/v4/mini/external.ts
+@@ -22,6 +22,7 @@ export {
+   prettifyError,
+   formatError,
+   flattenError,
++  errorsByPath,
+   TimePrecision,
+   util,
+   NEVER,

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "iso-week",
+  "title": "Add an ISO 8601 week-date string format: `z.iso.week()`",
+  "kind": "feature",
+  "area": "string-formats",
+  "difficulty": "hard",
+  "rules": [
+    "ISO week calendar arithmetic: week 53 exists only in 53-week years",
+    "weekday suffix policy (optional / required / forbidden)",
+    "new string format wired through core, classic, mini, regexes and the en locale",
+    "pattern is exposed to JSON Schema generation"
+  ],
+  "repo": {
+    "name": "zod-lf",
+    "url": "https://github.com/colinhacks/zod.git",
+    "base_commit": "2db036775c2b099a5be307d0ce1d8685823fffcc",
+    "language": "TypeScript",
+    "package_manager": "pnpm@10.12.1"
+  },
+  "prompt_file": "PROMPT.md",
+  "hidden_tests": [
+    {
+      "file": "tests/iso-week.test.ts",
+      "target": "packages/zod/src/v4/classic/tests/iso-week.test.ts"
+    }
+  ],
+  "fail_to_pass": [
+    "packages/zod/src/v4/classic/tests/iso-week.test.ts"
+  ],
+  "pass_to_pass": [
+    "classic/tests/string-formats.test.ts",
+    "classic/tests/datetime.test.ts",
+    "classic/tests/to-json-schema.test.ts",
+    "mini/tests/string.test.ts",
+    "classic/tests/string.test.ts",
+    "classic/tests/object.test.ts",
+    "classic/tests/array.test.ts",
+    "classic/tests/date.test.ts",
+    "classic/tests/error.test.ts",
+    "classic/tests/stringbool.test.ts",
+    "classic/tests/refine.test.ts",
+    "mini/tests/index.test.ts"
+  ],
+  "reference_patch": "solution.patch",
+  "reference_patch_stats": {
+    "added": 101,
+    "removed": 3,
+    "files": 10
+  },
+  "new_api_surface": [
+    "week",
+    "ZodISOWeek",
+    "ZodMiniISOWeek",
+    "weekday"
+  ],
+  "hidden_test_count": 14,
+  "baseline": {
+    "total_tests": 8106,
+    "passed": 8106,
+    "files": 198
+  },
+  "commands": {
+    "setup": "pnpm install --frozen-lockfile && pnpm build",
+    "test": "pnpm exec vitest run",
+    "test_single": "pnpm exec vitest run <path>"
+  },
+  "provenance": {
+    "generator": "zod-task-factory@1.0.0",
+    "blueprint": "iso-week",
+    "seed": 1,
+    "generated_at": "2026-11-26T12:03:37.176Z"
+  }
+}

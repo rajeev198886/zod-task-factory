@@ -1,0 +1,80 @@
+diff --git a/packages/zod/src/v4/classic/checks.ts b/packages/zod/src/v4/classic/checks.ts
+index cd78c0e4..08fe800b 100644
+--- a/packages/zod/src/v4/classic/checks.ts
++++ b/packages/zod/src/v4/classic/checks.ts
+@@ -14,6 +14,7 @@ export {
+   _maxLength as maxLength,
+   _minLength as minLength,
+   _length as length,
++  _unique as unique,
+   _regex as regex,
+   _lowercase as lowercase,
+   _uppercase as uppercase,
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index a342c42b..2dee62b4 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1477,6 +1477,8 @@ export interface ZodArray<T extends core.SomeType = core.$ZodType>
+   nonempty(params?: string | core.$ZodCheckMinLengthParams): this;
+   max(maxLength: number, params?: string | core.$ZodCheckMaxLengthParams): this;
+   length(len: number, params?: string | core.$ZodCheckLengthEqualsParams): this;
++  unique(params?: string | core.$ZodCheckUniqueParams): this;
++  unique(by: (item: core.output<T>) => unknown, params?: string | core.$ZodCheckUniqueParams): this;
+ 
+   unwrap(): T;
+   "~standard": ZodStandardSchemaWithJSON<this>;
+@@ -1504,6 +1506,9 @@ export const ZodArray: core.$constructor<ZodArray> = /*@__PURE__*/ core.$constru
+     length(n, params) {
+       return this.check(checks.length(n, params));
+     },
++    unique(by?: any, params?: any) {
++      return this.check(checks.unique(by, params) as any);
++    },
+     unwrap() {
+       return this.element;
+     },
+diff --git a/packages/zod/src/v4/core/api.ts b/packages/zod/src/v4/core/api.ts
+index 5b10d5ef..aae4993d 100644
+--- a/packages/zod/src/v4/core/api.ts
++++ b/packages/zod/src/v4/core/api.ts
+@@ -965,6 +965,28 @@ export function _multipleOf(
+   });
+ }
+ 
++export type $ZodCheckUniqueParams = CheckParams<checks.$ZodCheck, "when">;
++// @__NO_SIDE_EFFECTS__
++export function _unique<T>(
++  by?: ((item: T) => unknown) | string | $ZodCheckUniqueParams,
++  params?: string | $ZodCheckUniqueParams
++): checks.$ZodCheck<readonly T[]> {
++  const select = typeof by === "function" ? by : undefined;
++  const normalized = util.normalizeParams(select ? params : by) as any;
++  normalized.error ??= () => "Duplicate item";
++  const ch: checks.$ZodCheck<readonly T[]> = _check<readonly T[]>((payload) => {
++    const seen = new Set<unknown>();
++    const items = payload.value;
++    for (let i = 0; i < items.length; i++) {
++      const key = select ? select(items[i] as T) : items[i];
++      if (seen.has(key)) {
++        payload.issues.push({ code: "custom", input: items[i], path: [i], inst: ch, continue: !ch._zod.def.abort });
++      } else seen.add(key);
++    }
++  }, normalized);
++  return ch;
++}
++
+ export type $ZodCheckMaxSizeParams = CheckParams<checks.$ZodCheckMaxSize, "maximum" | "when">;
+ // @__NO_SIDE_EFFECTS__
+ export function _maxSize(
+diff --git a/packages/zod/src/v4/mini/checks.ts b/packages/zod/src/v4/mini/checks.ts
+index c3e47c64..45c2b7bb 100644
+--- a/packages/zod/src/v4/mini/checks.ts
++++ b/packages/zod/src/v4/mini/checks.ts
+@@ -16,6 +16,7 @@ export {
+   _maxLength as maxLength,
+   _minLength as minLength,
+   _length as length,
++  _unique as unique,
+   _regex as regex,
+   _lowercase as lowercase,
+   _uppercase as uppercase,

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "object-at-least-one",
+  "title": "Add `atLeastOne()` to object schemas (cross-field presence rule)",
+  "kind": "feature",
+  "area": "objects",
+  "difficulty": "medium",
+  "rules": [
+    "a key is present when its parsed value is not undefined (null counts as present)",
+    "default key set is every key of the shape; an explicit subset may be given",
+    "construction-time validation of the key list",
+    "issue is attached to the object itself, with the key list in issue.params",
+    "multiple calls stack as independent rules"
+  ],
+  "repo": {
+    "name": "zod-lf",
+    "url": "https://github.com/colinhacks/zod.git",
+    "base_commit": "2db036775c2b099a5be307d0ce1d8685823fffcc",
+    "language": "TypeScript",
+    "package_manager": "pnpm@10.12.1"
+  },
+  "prompt_file": "PROMPT.md",
+  "hidden_tests": [
+    {
+      "file": "tests/object-at-least-one.test.ts",
+      "target": "packages/zod/src/v4/classic/tests/object-at-least-one.test.ts"
+    }
+  ],
+  "fail_to_pass": [
+    "packages/zod/src/v4/classic/tests/object-at-least-one.test.ts"
+  ],
+  "pass_to_pass": [
+    "classic/tests/object.test.ts",
+    "classic/tests/partial.test.ts",
+    "classic/tests/pickomit.test.ts",
+    "classic/tests/refine.test.ts",
+    "classic/tests/string.test.ts",
+    "classic/tests/array.test.ts",
+    "classic/tests/date.test.ts",
+    "classic/tests/error.test.ts",
+    "classic/tests/stringbool.test.ts",
+    "classic/tests/string-formats.test.ts",
+    "mini/tests/index.test.ts"
+  ],
+  "reference_patch": "solution.patch",
+  "reference_patch_stats": {
+    "added": 34,
+    "removed": 0,
+    "files": 2
+  },
+  "new_api_surface": [
+    "atLeastOne"
+  ],
+  "hidden_test_count": 13,
+  "baseline": {
+    "total_tests": 8106,
+    "passed": 8106,
+    "files": 198
+  },
+  "commands": {
+    "setup": "pnpm install --frozen-lockfile && pnpm build",
+    "test": "pnpm exec vitest run",
+    "test_single": "pnpm exec vitest run <path>"
+  },
+  "provenance": {
+    "generator": "zod-task-factory@1.0.0",
+    "blueprint": "object-at-least-one",
+    "seed": 1,
+    "generated_at": "2026-11-26T12:03:37.176Z"
+  }
+}

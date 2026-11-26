@@ -1,0 +1,21 @@
+{
+  "count": 5,
+  "maxRounds": 3,
+  "maxSimilarity": 0.45,
+  "requireDistinctAreas": true,
+  "flakeRuns": 2,
+  "minHiddenTests": 6,
+  "solutionLines": [8, 600],
+  "forbiddenPromptWords": ["bug", "fix", "fixes", "regression", "crash", "incorrect", "broken", "wrongly", "workaround"],
+  "smokeTests": [
+    "classic/tests/string.test.ts",
+    "classic/tests/object.test.ts",
+    "classic/tests/array.test.ts",
+    "classic/tests/date.test.ts",
+    "classic/tests/error.test.ts",
+    "classic/tests/stringbool.test.ts",
+    "classic/tests/string-formats.test.ts",
+    "classic/tests/refine.test.ts",
+    "mini/tests/index.test.ts"
+  ]
+}

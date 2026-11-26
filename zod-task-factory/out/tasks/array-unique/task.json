@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "array-unique",
+  "title": "Add a `unique()` check for arrays",
+  "kind": "feature",
+  "area": "collections",
+  "difficulty": "medium",
+  "rules": [
+    "duplicates are detected with SameValueZero (NaN equals NaN, +0 equals -0, no deep equality)",
+    "optional key selector decides what counts as a duplicate",
+    "one issue per repeated element, located at that element's index",
+    "runs on the parsed output of the elements"
+  ],
+  "repo": {
+    "name": "zod-lf",
+    "url": "https://github.com/colinhacks/zod.git",
+    "base_commit": "2db036775c2b099a5be307d0ce1d8685823fffcc",
+    "language": "TypeScript",
+    "package_manager": "pnpm@10.12.1"
+  },
+  "prompt_file": "PROMPT.md",
+  "hidden_tests": [
+    {
+      "file": "tests/array-unique.test.ts",
+      "target": "packages/zod/src/v4/classic/tests/array-unique.test.ts"
+    }
+  ],
+  "fail_to_pass": [
+    "packages/zod/src/v4/classic/tests/array-unique.test.ts"
+  ],
+  "pass_to_pass": [
+    "classic/tests/array.test.ts",
+    "classic/tests/set.test.ts",
+    "mini/tests/checks.test.ts",
+    "classic/tests/string.test.ts",
+    "classic/tests/object.test.ts",
+    "classic/tests/date.test.ts",
+    "classic/tests/error.test.ts",
+    "classic/tests/stringbool.test.ts",
+    "classic/tests/string-formats.test.ts",
+    "classic/tests/refine.test.ts",
+    "mini/tests/index.test.ts"
+  ],
+  "reference_patch": "solution.patch",
+  "reference_patch_stats": {
+    "added": 29,
+    "removed": 0,
+    "files": 4
+  },
+  "new_api_surface": [
+    "unique"
+  ],
+  "hidden_test_count": 15,
+  "baseline": {
+    "total_tests": 8106,
+    "passed": 8106,
+    "files": 198
+  },
+  "commands": {
+    "setup": "pnpm install --frozen-lockfile && pnpm build",
+    "test": "pnpm exec vitest run",
+    "test_single": "pnpm exec vitest run <path>"
+  },
+  "provenance": {
+    "generator": "zod-task-factory@1.0.0",
+    "blueprint": "array-unique",
+    "seed": 1,
+    "generated_at": "2026-11-26T12:03:37.176Z"
+  }
+}

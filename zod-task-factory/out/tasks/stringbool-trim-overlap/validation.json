@@ -1,0 +1,94 @@
+{
+  "task": "stringbool-trim-overlap",
+  "passed": true,
+  "gates": [
+    {
+      "name": "schema",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "novelty",
+      "passed": true,
+      "detail": "1 absence checks"
+    },
+    {
+      "name": "scope",
+      "passed": true,
+      "detail": "kind=behavior-change"
+    },
+    {
+      "name": "anchors",
+      "passed": true,
+      "detail": "3 edits across 1 files"
+    },
+    {
+      "name": "solvability",
+      "passed": true,
+      "detail": "2 new identifiers all specified"
+    },
+    {
+      "name": "no_leak",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fail_before",
+      "passed": true,
+      "detail": "20 failing, classes={\"other\":6,\"threw\":8,\"type_error\":6}",
+      "ms": 58142
+    },
+    {
+      "name": "pass_after",
+      "passed": true,
+      "detail": "36/36 (incl. typecheck + compile-mode projects)",
+      "ms": 23331
+    },
+    {
+      "name": "flaky",
+      "passed": true,
+      "detail": "2 consecutive green runs"
+    },
+    {
+      "name": "regression",
+      "passed": true,
+      "detail": "1024/1024 tests in 11 files",
+      "ms": 37594,
+      "retried": []
+    },
+    {
+      "name": "lint",
+      "passed": true,
+      "detail": "biome lint clean"
+    },
+    {
+      "name": "size",
+      "passed": true,
+      "detail": "+11/-0 lines in 1 files, 12 hidden tests"
+    }
+  ],
+  "fail_before": {
+    "classes": {
+      "other": 6,
+      "threw": 8,
+      "type_error": 6
+    },
+    "failed": 20,
+    "total": 36,
+    "names": [
+      "trim strips surrounding whitespace before matching",
+      "trim works with custom lists and with case handling",
+      "overlapping custom lists throw at construction",
+      "overlap is judged after case normalisation",
+      "overlap with the default lists is detected",
+      "first offending word in truthy order is reported",
+      "mini applies both changes",
+      "src/v4/classic/tests/stringbool-trim-overlap.test.ts default is unchanged: whitespace still fails",
+      "src/v4/classic/tests/stringbool-trim-overlap.test.ts trim strips surrounding whitespace before matching",
+      "src/v4/classic/tests/stringbool-trim-overlap.test.ts trimmed values that still do not match fail as before",
+      "src/v4/classic/tests/stringbool-trim-overlap.test.ts trim works with custom lists and with case handling",
+      "src/v4/classic/tests/stringbool-trim-overlap.test.ts encoding is unaffected by trim",
+      "src/v4/classic/tests/stringbool-trim-overlap.test.ts mini applies both changes"
+    ]
+  }
+}

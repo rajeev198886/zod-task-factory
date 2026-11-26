@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "stringbool-trim-overlap",
+  "title": "Make `z.stringbool()` whitespace-tolerant and reject ambiguous word lists",
+  "kind": "behavior-change",
+  "area": "codecs",
+  "difficulty": "medium",
+  "rules": [
+    "opt-in trim of surrounding whitespace before matching",
+    "case normalisation happens after trimming and still honours the case option",
+    "a word present in both truthy and falsy lists is now rejected at construction",
+    "overlap is judged on the resolved lists (including defaults) after case normalisation",
+    "default behaviour without the new option is unchanged"
+  ],
+  "repo": {
+    "name": "zod-lf",
+    "url": "https://github.com/colinhacks/zod.git",
+    "base_commit": "2db036775c2b099a5be307d0ce1d8685823fffcc",
+    "language": "TypeScript",
+    "package_manager": "pnpm@10.12.1"
+  },
+  "prompt_file": "PROMPT.md",
+  "hidden_tests": [
+    {
+      "file": "tests/stringbool-trim-overlap.test.ts",
+      "target": "packages/zod/src/v4/classic/tests/stringbool-trim-overlap.test.ts"
+    }
+  ],
+  "fail_to_pass": [
+    "packages/zod/src/v4/classic/tests/stringbool-trim-overlap.test.ts"
+  ],
+  "pass_to_pass": [
+    "classic/tests/stringbool.test.ts",
+    "classic/tests/codec.test.ts",
+    "mini/tests/codec.test.ts",
+    "classic/tests/string.test.ts",
+    "classic/tests/object.test.ts",
+    "classic/tests/array.test.ts",
+    "classic/tests/date.test.ts",
+    "classic/tests/error.test.ts",
+    "classic/tests/string-formats.test.ts",
+    "classic/tests/refine.test.ts",
+    "mini/tests/index.test.ts"
+  ],
+  "reference_patch": "solution.patch",
+  "reference_patch_stats": {
+    "added": 11,
+    "removed": 0,
+    "files": 1
+  },
+  "new_api_surface": [
+    "trim",
+    "Ambiguous stringbool value"
+  ],
+  "hidden_test_count": 12,
+  "baseline": {
+    "total_tests": 8106,
+    "passed": 8106,
+    "files": 198
+  },
+  "commands": {
+    "setup": "pnpm install --frozen-lockfile && pnpm build",
+    "test": "pnpm exec vitest run",
+    "test_single": "pnpm exec vitest run <path>"
+  },
+  "provenance": {
+    "generator": "zod-task-factory@1.0.0",
+    "blueprint": "stringbool-trim-overlap",
+    "seed": 1,
+    "generated_at": "2026-11-26T12:03:37.176Z"
+  }
+}

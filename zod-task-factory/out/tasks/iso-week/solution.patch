@@ -1,0 +1,221 @@
+diff --git a/packages/zod/src/v4/classic/external.ts b/packages/zod/src/v4/classic/external.ts
+index 95ee454a..6ea3d31b 100644
+--- a/packages/zod/src/v4/classic/external.ts
++++ b/packages/zod/src/v4/classic/external.ts
+@@ -41,7 +41,7 @@ export { input, output } from "./in-out.js";
+ export * as locales from "../locales/index.js";
+ 
+ // iso must be exported from top-level https://github.com/colinhacks/zod/issues/4491
+-export { ZodISODateTime, ZodISODate, ZodISOTime, ZodISODuration } from "./iso.js";
++export { ZodISODateTime, ZodISODate, ZodISOTime, ZodISODuration, ZodISOWeek } from "./iso.js";
+ export * as iso from "./iso.js";
+ 
+ // coerce
+diff --git a/packages/zod/src/v4/classic/iso.ts b/packages/zod/src/v4/classic/iso.ts
+index 34cb978c..5b2b57f3 100644
+--- a/packages/zod/src/v4/classic/iso.ts
++++ b/packages/zod/src/v4/classic/iso.ts
+@@ -1,7 +1,7 @@
+ import * as core from "../core/index.js";
+-import { ZodISODate, ZodISODateTime, ZodISODuration, ZodISOTime } from "./schemas.js";
++import { ZodISODate, ZodISODateTime, ZodISODuration, ZodISOTime, ZodISOWeek } from "./schemas.js";
+ 
+-export { ZodISODate, ZodISODateTime, ZodISODuration, ZodISOTime } from "./schemas.js";
++export { ZodISODate, ZodISODateTime, ZodISODuration, ZodISOTime, ZodISOWeek } from "./schemas.js";
+ 
+ export function datetime(params?: string | core.$ZodISODateTimeParams): ZodISODateTime {
+   return core._isoDateTime(ZodISODateTime, params);
+@@ -18,3 +18,7 @@ export function time(params?: string | core.$ZodISOTimeParams): ZodISOTime {
+ export function duration(params?: string | core.$ZodISODurationParams): ZodISODuration {
+   return core._isoDuration(ZodISODuration, params);
+ }
++
++export function week(params?: string | core.$ZodISOWeekParams): ZodISOWeek {
++  return core._isoWeek(ZodISOWeek, params);
++}
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index a342c42b..c743ca49 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -694,6 +694,15 @@ export const ZodISODuration: core.$constructor<ZodISODuration> = /*@__PURE__*/ c
+   }
+ );
+ 
++//////////      ZodISOWeek      //////////
++export interface ZodISOWeek extends ZodStringFormat {
++  _zod: core.$ZodISOWeekInternals;
++}
++export const ZodISOWeek: core.$constructor<ZodISOWeek> = /*@__PURE__*/ core.$constructor("ZodISOWeek", (inst, def) => {
++  core.$ZodISOWeek.init(inst, def);
++  ZodStringFormat.init(inst, def);
++});
++
+ // ZodEmail
+ export interface ZodEmail extends ZodStringFormat<"email"> {
+   _zod: core.$ZodEmailInternals;
+diff --git a/packages/zod/src/v4/core/api.ts b/packages/zod/src/v4/core/api.ts
+index 5b10d5ef..059fd3dd 100644
+--- a/packages/zod/src/v4/core/api.ts
++++ b/packages/zod/src/v4/core/api.ts
+@@ -590,6 +590,21 @@ export function _isoDuration<T extends schemas.$ZodISODuration>(
+   });
+ }
+ 
++// ISOWeek
++export type $ZodISOWeekParams = StringFormatParams<schemas.$ZodISOWeek, "when">;
++// @__NO_SIDE_EFFECTS__
++export function _isoWeek<T extends schemas.$ZodISOWeek>(
++  Class: util.SchemaClass<T>,
++  params?: string | $ZodISOWeekParams
++): T {
++  return new Class({
++    type: "string",
++    format: "week",
++    check: "string_format",
++    ...util.normalizeParams(params),
++  });
++}
++
+ // Number
+ export type $ZodNumberParams = TypeParams<schemas.$ZodNumber<number>, "coerce">;
+ export type $ZodNumberFormatParams = CheckTypeParams<schemas.$ZodNumberFormat, "format" | "coerce">;
+diff --git a/packages/zod/src/v4/core/checks.ts b/packages/zod/src/v4/core/checks.ts
+index ed66f386..bd191cfb 100644
+--- a/packages/zod/src/v4/core/checks.ts
++++ b/packages/zod/src/v4/core/checks.ts
+@@ -779,6 +779,7 @@ export type $ZodStringFormats =
+   | "date"
+   | "time"
+   | "duration"
++  | "week"
+   | "ipv4"
+   | "ipv6"
+   | "cidrv4"
+diff --git a/packages/zod/src/v4/core/regexes.ts b/packages/zod/src/v4/core/regexes.ts
+index d2ccafcc..3ec2bbd8 100644
+--- a/packages/zod/src/v4/core/regexes.ts
++++ b/packages/zod/src/v4/core/regexes.ts
+@@ -23,6 +23,12 @@ export const duration: RegExp =
+ export const extendedDuration: RegExp =
+   /^[-+]?P(?!$)(?:(?:[-+]?\d+Y)|(?:[-+]?\d+[.,]\d+Y$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:(?:[-+]?\d+W)|(?:[-+]?\d+[.,]\d+W$))?(?:(?:[-+]?\d+D)|(?:[-+]?\d+[.,]\d+D$))?(?:T(?=[\d+-])(?:(?:[-+]?\d+H)|(?:[-+]?\d+[.,]\d+H$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:[-+]?\d+(?:[.,]\d+)?S)?)??$/;
+ 
++/** ISO 8601 extended week date (`YYYY-Www[-D]`). Whether week 53 exists in a given year is checked by the schema, not the pattern. */
++export function week(args: { weekday?: "optional" | "required" | "forbidden" | undefined } = {}): RegExp {
++  const weekday = args.weekday === "required" ? "-[1-7]" : args.weekday === "forbidden" ? "" : "(?:-[1-7])?";
++  return new RegExp(`^(?!0000)\\d{4}-W(?:0[1-9]|[1-4]\\d|5[0-3])${weekday}$`);
++}
++
+ /** A regex for any UUID-like identifier: 8-4-4-4-12 hex pattern */
+ export const guid: RegExp = /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$/;
+ 
+diff --git a/packages/zod/src/v4/core/schemas.ts b/packages/zod/src/v4/core/schemas.ts
+index 88d9be9c..dad2344e 100644
+--- a/packages/zod/src/v4/core/schemas.ts
++++ b/packages/zod/src/v4/core/schemas.ts
+@@ -855,6 +855,50 @@ export const $ZodISODuration: core.$constructor<$ZodISODuration> = /*@__PURE__*/
+   }
+ );
+ 
++//////////////////////////////   ZodISOWeek   //////////////////////////////
++
++export interface $ZodISOWeekDef extends $ZodStringFormatDef<"week"> {
++  weekday?: "optional" | "required" | "forbidden" | undefined;
++}
++export interface $ZodISOWeekInternals extends $ZodStringFormatInternals<"week"> {
++  def: $ZodISOWeekDef;
++}
++
++export interface $ZodISOWeek extends $ZodType {
++  _zod: $ZodISOWeekInternals;
++}
++
++// iso years with 53 weeks: 1 january is a thursday, or a wednesday in a leap year
++function hasIsoWeek53(year: number): boolean {
++  const weekdayOfDec31 = (y: number) => (y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400)) % 7;
++  return weekdayOfDec31(year) === 4 || weekdayOfDec31(year - 1) === 3;
++}
++
++export const $ZodISOWeek: core.$constructor<$ZodISOWeek> = /*@__PURE__*/ core.$constructor(
++  "$ZodISOWeek",
++  (inst, def): void => {
++    def.pattern ??= regexes.week(def);
++    $ZodStringFormat.init(inst, def);
++
++    const matchesPattern = inst._zod.check!;
++    inst._zod.check = (payload) => {
++      const before = payload.issues.length;
++      matchesPattern(payload);
++      if (payload.issues.length > before) return;
++      if (payload.value.slice(6, 8) !== "53" || hasIsoWeek53(Number(payload.value.slice(0, 4)))) return;
++      payload.issues.push({
++        origin: "string",
++        code: "invalid_format",
++        format: "week",
++        input: payload.value,
++        pattern: def.pattern!.toString(),
++        inst,
++        continue: !def.abort,
++      });
++    };
++  }
++);
++
+ //////////////////////////////   ZodIPv4   //////////////////////////////
+ 
+ export interface $ZodIPv4Def extends $ZodStringFormatDef<"ipv4"> {
+@@ -5175,6 +5219,7 @@ export type $ZodStringFormatTypes =
+   | $ZodISODate
+   | $ZodISOTime
+   | $ZodISODuration
++  | $ZodISOWeek
+   | $ZodIPv4
+   | $ZodIPv6
+   | $ZodMAC
+diff --git a/packages/zod/src/v4/locales/en.ts b/packages/zod/src/v4/locales/en.ts
+index fcaf2697..d46a46d2 100644
+--- a/packages/zod/src/v4/locales/en.ts
++++ b/packages/zod/src/v4/locales/en.ts
+@@ -36,6 +36,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     date: "ISO date",
+     time: "ISO time",
+     duration: "ISO duration",
++    week: "ISO week",
+     ipv4: "IPv4 address",
+     ipv6: "IPv6 address",
+     mac: "MAC address",
+diff --git a/packages/zod/src/v4/mini/external.ts b/packages/zod/src/v4/mini/external.ts
+index 8f41ffdd..8bafa3f7 100644
+--- a/packages/zod/src/v4/mini/external.ts
++++ b/packages/zod/src/v4/mini/external.ts
+@@ -44,6 +44,7 @@ export {
+   ZodMiniISODate,
+   ZodMiniISOTime,
+   ZodMiniISODuration,
++  ZodMiniISOWeek,
+ } from "./iso.js";
+ 
+ // coerce
+diff --git a/packages/zod/src/v4/mini/iso.ts b/packages/zod/src/v4/mini/iso.ts
+index 55569ee6..0db70c7e 100644
+--- a/packages/zod/src/v4/mini/iso.ts
++++ b/packages/zod/src/v4/mini/iso.ts
+@@ -64,3 +64,19 @@ export const ZodMiniISODuration: core.$constructor<ZodMiniISODuration> = /*@__PU
+ export function duration(params?: string | core.$ZodISODurationParams): ZodMiniISODuration {
+   return core._isoDuration(ZodMiniISODuration, params);
+ }
++
++// iso week
++export interface ZodMiniISOWeek extends schemas.ZodMiniStringFormat<"week"> {
++  _zod: core.$ZodISOWeekInternals;
++}
++export const ZodMiniISOWeek: core.$constructor<ZodMiniISOWeek> = /*@__PURE__*/ core.$constructor(
++  "ZodMiniISOWeek",
++  (inst, def) => {
++    core.$ZodISOWeek.init(inst, def);
++    schemas.ZodMiniStringFormat.init(inst, def);
++  }
++);
++// @__NO_SIDE_EFFECTS__
++export function week(params?: string | core.$ZodISOWeekParams): ZodMiniISOWeek {
++  return core._isoWeek(ZodMiniISOWeek, params);
++}

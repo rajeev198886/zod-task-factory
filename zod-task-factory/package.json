@@ -1,0 +1,13 @@
+{
+  "name": "zod-task-factory",
+  "version": "1.0.0",
+  "description": "Automated pipeline that mines a local clone of colinhacks/zod and emits validated feature-development task packages.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "bin": { "task-factory": "./factory.mjs" },
+  "scripts": {
+    "factory": "node factory.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

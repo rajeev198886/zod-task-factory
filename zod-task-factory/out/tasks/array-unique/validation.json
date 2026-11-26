@@ -1,0 +1,110 @@
+{
+  "task": "array-unique",
+  "passed": true,
+  "gates": [
+    {
+      "name": "schema",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "novelty",
+      "passed": true,
+      "detail": "2 absence checks"
+    },
+    {
+      "name": "scope",
+      "passed": true,
+      "detail": "kind=feature"
+    },
+    {
+      "name": "anchors",
+      "passed": true,
+      "detail": "5 edits across 4 files"
+    },
+    {
+      "name": "solvability",
+      "passed": true,
+      "detail": "1 new identifiers all specified"
+    },
+    {
+      "name": "no_leak",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fail_before",
+      "passed": true,
+      "detail": "45 failing, classes={\"missing_api\":30,\"type_error\":15}",
+      "ms": 62785
+    },
+    {
+      "name": "pass_after",
+      "passed": true,
+      "detail": "45/45 (incl. typecheck + compile-mode projects)",
+      "ms": 19150
+    },
+    {
+      "name": "flaky",
+      "passed": true,
+      "detail": "2 consecutive green runs"
+    },
+    {
+      "name": "regression",
+      "passed": true,
+      "detail": "1003/1003 tests in 11 files",
+      "ms": 37632,
+      "retried": []
+    },
+    {
+      "name": "lint",
+      "passed": true,
+      "detail": "biome lint clean"
+    },
+    {
+      "name": "size",
+      "passed": true,
+      "detail": "+29/-0 lines in 4 files, 15 hidden tests"
+    }
+  ],
+  "fail_before": {
+    "classes": {
+      "missing_api": 30,
+      "type_error": 15
+    },
+    "failed": 45,
+    "total": 45,
+    "names": [
+      "accepts arrays without repeats",
+      "reports a repeat at the index of the later occurrence",
+      "one issue per repeated element, first occurrence is never reported",
+      "uses SameValueZero equality",
+      "objects are compared by reference",
+      "key selector decides what counts as a duplicate",
+      "selector is called once per element, in order",
+      "custom messages",
+      "runs on the parsed output",
+      "path is relative to the array when nested",
+      "composes with other array checks and does not mutate input",
+      "does not add issues when the array itself is invalid",
+      "immutability: the original schema is unchanged",
+      "types",
+      "mini: standalone check factory",
+      "src/v4/classic/tests/array-unique.test.ts accepts arrays without repeats",
+      "src/v4/classic/tests/array-unique.test.ts reports a repeat at the index of the later occurrence",
+      "src/v4/classic/tests/array-unique.test.ts one issue per repeated element, first occurrence is never reported",
+      "src/v4/classic/tests/array-unique.test.ts uses SameValueZero equality",
+      "src/v4/classic/tests/array-unique.test.ts objects are compared by reference",
+      "src/v4/classic/tests/array-unique.test.ts key selector decides what counts as a duplicate",
+      "src/v4/classic/tests/array-unique.test.ts selector is called once per element, in order",
+      "src/v4/classic/tests/array-unique.test.ts custom messages",
+      "src/v4/classic/tests/array-unique.test.ts runs on the parsed output",
+      "src/v4/classic/tests/array-unique.test.ts path is relative to the array when nested",
+      "src/v4/classic/tests/array-unique.test.ts composes with other array checks and does not mutate input",
+      "src/v4/classic/tests/array-unique.test.ts does not add issues when the array itself is invalid",
+      "src/v4/classic/tests/array-unique.test.ts immutability: the original schema is unchanged",
+      "src/v4/classic/tests/array-unique.test.ts types",
+      "src/v4/classic/tests/array-unique.test.ts mini: standalone check factory"
+    ]
+  }
+}

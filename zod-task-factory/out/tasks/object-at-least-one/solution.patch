@@ -1,0 +1,63 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index a342c42b..f79207f2 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1542,6 +1542,8 @@ export interface ZodObject<
+   shape: Shape;
+ 
+   keyof(): ZodEnum<util.ToEnum<keyof Shape & string>>;
++  /** Require at least one of `keys` (default: every key of the shape) to be present, i.e. not `undefined`. */
++  atLeastOne(keys?: readonly (keyof Shape & string)[], params?: string | core.$ZodCheckAtLeastOneParams): this;
+   /** Define a schema to validate all unrecognized keys. This overrides the existing strict/loose behavior. */
+   catchall<T extends core.SomeType>(schema: T): ZodObject<Shape, core.$catchall<T>>;
+ 
+@@ -1642,6 +1644,16 @@ export const ZodObject: core.$constructor<ZodObject> = /*@__PURE__*/ core.$const
+     keyof() {
+       return _enum(Object.keys(this._zod.def.shape));
+     },
++    atLeastOne(keys?: readonly string[], params?: any) {
++      const shape = this._zod.def.shape;
++      const covered = keys ?? Object.keys(shape);
++      if (!covered.length) throw new Error("atLeastOne requires at least one key");
++      for (const key of covered) {
++        if (!Object.prototype.hasOwnProperty.call(shape, key))
++          throw new Error(`Unknown key "${key}" passed to atLeastOne`);
++      }
++      return this.check(core._atLeastOne(covered, params) as any);
++    },
+     catchall(catchall) {
+       // `mergeDefs` rather than a spread: spreading reads `shape`, and resolving it can mint a whole fresh subtree
+       return this.clone(util.mergeDefs(this._zod.def, { catchall: catchall as any }));
+diff --git a/packages/zod/src/v4/core/api.ts b/packages/zod/src/v4/core/api.ts
+index 5b10d5ef..776cb8e7 100644
+--- a/packages/zod/src/v4/core/api.ts
++++ b/packages/zod/src/v4/core/api.ts
+@@ -965,6 +965,28 @@ export function _multipleOf(
+   });
+ }
+ 
++export type $ZodCheckAtLeastOneParams = CheckParams<checks.$ZodCheck, "when">;
++// @__NO_SIDE_EFFECTS__
++export function _atLeastOne<T extends Record<string, any>>(
++  keys: readonly string[],
++  params?: string | $ZodCheckAtLeastOneParams
++): checks.$ZodCheck<T> {
++  const normalized = util.normalizeParams(params) as any;
++  normalized.error ??= () => `At least one of these keys is required: ${keys.join(", ")}`;
++  const ch: checks.$ZodCheck<T> = _check<T>((payload) => {
++    const value = payload.value;
++    for (const key of keys) if (value[key] !== undefined) return;
++    payload.issues.push({
++      code: "custom",
++      input: value,
++      params: { keys: [...keys] },
++      inst: ch,
++      continue: !ch._zod.def.abort,
++    });
++  }, normalized);
++  return ch;
++}
++
+ export type $ZodCheckMaxSizeParams = CheckParams<checks.$ZodCheckMaxSize, "maximum" | "when">;
+ // @__NO_SIDE_EFFECTS__
+ export function _maxSize(

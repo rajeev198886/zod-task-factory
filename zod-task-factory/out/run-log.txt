@@ -1,0 +1,5 @@
+﻿Run completed on Windows with Node 24.22.3.
+
+Baseline: 8,106/8,106 tests passed across 198 files on the Windows-compatible Zod worktree. The local compatibility commits fix Windows path escaping in two esbuild test fixtures and raise the Windows Vitest timeout to 30 seconds. The factory also refreshes the generated entrypoint timestamp after a successful Windows build and normalizes CRLF when matching blueprint anchors.
+
+Generation: all 6 candidate blueprints passed validation; 5 task packages were selected and written to out/tasks. Factory unit tests: 10 passed, 0 failed.

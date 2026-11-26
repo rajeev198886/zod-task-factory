@@ -1,0 +1,11 @@
+{
+  "commit": "d8dd946add71a7533805fbfff26e077fee0b6373",
+  "exit": 1,
+  "files": 198,
+  "total": 8106,
+  "passed": 8098,
+  "failed": 8,
+  "ms": 239577,
+  "ok": false,
+  "ranAt": "2026-11-26T10:15:19.931Z"
+}

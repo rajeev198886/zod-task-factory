@@ -1,0 +1,106 @@
+{
+  "task": "object-at-least-one",
+  "passed": true,
+  "gates": [
+    {
+      "name": "schema",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "novelty",
+      "passed": true,
+      "detail": "2 absence checks"
+    },
+    {
+      "name": "scope",
+      "passed": true,
+      "detail": "kind=feature"
+    },
+    {
+      "name": "anchors",
+      "passed": true,
+      "detail": "3 edits across 2 files"
+    },
+    {
+      "name": "solvability",
+      "passed": true,
+      "detail": "1 new identifiers all specified"
+    },
+    {
+      "name": "no_leak",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fail_before",
+      "passed": true,
+      "detail": "39 failing, classes={\"missing_api\":26,\"type_error\":13}",
+      "ms": 65613
+    },
+    {
+      "name": "pass_after",
+      "passed": true,
+      "detail": "39/39 (incl. typecheck + compile-mode projects)",
+      "ms": 22747
+    },
+    {
+      "name": "flaky",
+      "passed": true,
+      "detail": "2 consecutive green runs"
+    },
+    {
+      "name": "regression",
+      "passed": true,
+      "detail": "1018/1018 tests in 11 files",
+      "ms": 39752,
+      "retried": []
+    },
+    {
+      "name": "lint",
+      "passed": true,
+      "detail": "biome lint clean"
+    },
+    {
+      "name": "size",
+      "passed": true,
+      "detail": "+34/-0 lines in 2 files, 13 hidden tests"
+    }
+  ],
+  "fail_before": {
+    "classes": {
+      "missing_api": 26,
+      "type_error": 13
+    },
+    "failed": 39,
+    "total": 39,
+    "names": [
+      "default key set is the whole shape",
+      "explicit key subset",
+      "issue shape",
+      "keys are reported in the order given",
+      "undefined is absent, null and falsy values are present",
+      "custom messages",
+      "key list is validated at construction time",
+      "types",
+      "works after partial()",
+      "rules stack independently",
+      "issue path is the path of the object itself",
+      "not an object: only the type issue",
+      "object parsing is otherwise unchanged",
+      "src/v4/classic/tests/object-at-least-one.test.ts default key set is the whole shape",
+      "src/v4/classic/tests/object-at-least-one.test.ts explicit key subset",
+      "src/v4/classic/tests/object-at-least-one.test.ts issue shape",
+      "src/v4/classic/tests/object-at-least-one.test.ts keys are reported in the order given",
+      "src/v4/classic/tests/object-at-least-one.test.ts undefined is absent, null and falsy values are present",
+      "src/v4/classic/tests/object-at-least-one.test.ts custom messages",
+      "src/v4/classic/tests/object-at-least-one.test.ts key list is validated at construction time",
+      "src/v4/classic/tests/object-at-least-one.test.ts types",
+      "src/v4/classic/tests/object-at-least-one.test.ts works after partial()",
+      "src/v4/classic/tests/object-at-least-one.test.ts rules stack independently",
+      "src/v4/classic/tests/object-at-least-one.test.ts issue path is the path of the object itself",
+      "src/v4/classic/tests/object-at-least-one.test.ts not an object: only the type issue",
+      "src/v4/classic/tests/object-at-least-one.test.ts object parsing is otherwise unchanged"
+    ]
+  }
+}

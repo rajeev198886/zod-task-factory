@@ -1,0 +1,74 @@
+{
+  "repo": {
+    "name": "zod-lf",
+    "url": "https://github.com/colinhacks/zod.git",
+    "commit": "2db036775c2b099a5be307d0ce1d8685823fffcc",
+    "commitDate": "2026-11-26T15:55:09+05:30",
+    "commitSubject": "test: allow Windows tree-shaking tests more time"
+  },
+  "generated_at": "2026-11-26T12:03:37.176Z",
+  "seed": 1,
+  "count": 5,
+  "tasks": [
+    {
+      "id": "error-by-path",
+      "title": "Add an `errorsByPath()` error utility keyed by full dot-path",
+      "kind": "feature",
+      "area": "error-reporting",
+      "hidden_tests": 11,
+      "patch": {
+        "added": 10,
+        "removed": 0,
+        "files": 3
+      }
+    },
+    {
+      "id": "stringbool-trim-overlap",
+      "title": "Make `z.stringbool()` whitespace-tolerant and reject ambiguous word lists",
+      "kind": "behavior-change",
+      "area": "codecs",
+      "hidden_tests": 12,
+      "patch": {
+        "added": 11,
+        "removed": 0,
+        "files": 1
+      }
+    },
+    {
+      "id": "iso-week",
+      "title": "Add an ISO 8601 week-date string format: `z.iso.week()`",
+      "kind": "feature",
+      "area": "string-formats",
+      "hidden_tests": 14,
+      "patch": {
+        "added": 101,
+        "removed": 3,
+        "files": 10
+      }
+    },
+    {
+      "id": "array-unique",
+      "title": "Add a `unique()` check for arrays",
+      "kind": "feature",
+      "area": "collections",
+      "hidden_tests": 15,
+      "patch": {
+        "added": 29,
+        "removed": 0,
+        "files": 4
+      }
+    },
+    {
+      "id": "object-at-least-one",
+      "title": "Add `atLeastOne()` to object schemas (cross-field presence rule)",
+      "kind": "feature",
+      "area": "objects",
+      "hidden_tests": 13,
+      "patch": {
+        "added": 34,
+        "removed": 0,
+        "files": 2
+      }
+    }
+  ]
+}

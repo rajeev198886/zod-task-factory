@@ -1,0 +1,102 @@
+{
+  "task": "error-by-path",
+  "passed": true,
+  "gates": [
+    {
+      "name": "schema",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "novelty",
+      "passed": true,
+      "detail": "2 absence checks"
+    },
+    {
+      "name": "scope",
+      "passed": true,
+      "detail": "kind=feature"
+    },
+    {
+      "name": "anchors",
+      "passed": true,
+      "detail": "3 edits across 3 files"
+    },
+    {
+      "name": "solvability",
+      "passed": true,
+      "detail": "1 new identifiers all specified"
+    },
+    {
+      "name": "no_leak",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fail_before",
+      "passed": true,
+      "detail": "33 failing, classes={\"missing_api\":22,\"type_error\":11}",
+      "ms": 74684
+    },
+    {
+      "name": "pass_after",
+      "passed": true,
+      "detail": "33/33 (incl. typecheck + compile-mode projects)",
+      "ms": 22838
+    },
+    {
+      "name": "flaky",
+      "passed": true,
+      "detail": "2 consecutive green runs"
+    },
+    {
+      "name": "regression",
+      "passed": true,
+      "detail": "1003/1003 tests in 10 files",
+      "ms": 32965,
+      "retried": []
+    },
+    {
+      "name": "lint",
+      "passed": true,
+      "detail": "biome lint clean"
+    },
+    {
+      "name": "size",
+      "passed": true,
+      "detail": "+10/-0 lines in 3 files, 11 hidden tests"
+    }
+  ],
+  "fail_before": {
+    "classes": {
+      "missing_api": 22,
+      "type_error": 11
+    },
+    "failed": 33,
+    "total": 33,
+    "names": [
+      "groups messages under their full dot path",
+      "root-level issues live under the empty key",
+      "several issues at the same path keep issue order",
+      "mapper is called once per issue, in order, with the issue",
+      "path notation matches prettifyError",
+      "dangerous keys are ordinary own properties",
+      "union issues are filed at the union's own path",
+      "no issues, no mutation",
+      "accepts thrown errors and core errors",
+      "types",
+      "mini export",
+      "src/v4/classic/tests/error-by-path.test.ts groups messages under their full dot path",
+      "src/v4/classic/tests/error-by-path.test.ts root-level issues live under the empty key",
+      "src/v4/classic/tests/error-by-path.test.ts several issues at the same path keep issue order",
+      "src/v4/classic/tests/error-by-path.test.ts mapper is called once per issue, in order, with the issue",
+      "src/v4/classic/tests/error-by-path.test.ts path notation matches prettifyError",
+      "src/v4/classic/tests/error-by-path.test.ts dangerous keys are ordinary own properties",
+      "src/v4/classic/tests/error-by-path.test.ts union issues are filed at the union's own path",
+      "src/v4/classic/tests/error-by-path.test.ts no issues, no mutation",
+      "src/v4/classic/tests/error-by-path.test.ts accepts thrown errors and core errors",
+      "src/v4/classic/tests/error-by-path.test.ts types",
+      "src/v4/classic/tests/error-by-path.test.ts mini export"
+    ]
+  }
+}

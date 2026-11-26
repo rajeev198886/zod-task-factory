@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "error-by-path",
+  "title": "Add an `errorsByPath()` error utility keyed by full dot-path",
+  "kind": "feature",
+  "area": "error-reporting",
+  "difficulty": "easy",
+  "rules": [
+    "groups all issues by their full path, not just the first segment",
+    "path keys use the same notation as prettifyError (a.b[0], a[\"x-y\"])",
+    "root-level issues live under the empty-string key",
+    "keys such as __proto__ / constructor are ordinary own properties",
+    "optional mapper decides the value stored per issue"
+  ],
+  "repo": {
+    "name": "zod-lf",
+    "url": "https://github.com/colinhacks/zod.git",
+    "base_commit": "2db036775c2b099a5be307d0ce1d8685823fffcc",
+    "language": "TypeScript",
+    "package_manager": "pnpm@10.12.1"
+  },
+  "prompt_file": "PROMPT.md",
+  "hidden_tests": [
+    {
+      "file": "tests/error-by-path.test.ts",
+      "target": "packages/zod/src/v4/classic/tests/error-by-path.test.ts"
+    }
+  ],
+  "fail_to_pass": [
+    "packages/zod/src/v4/classic/tests/error-by-path.test.ts"
+  ],
+  "pass_to_pass": [
+    "classic/tests/error-utils.test.ts",
+    "classic/tests/error.test.ts",
+    "mini/tests/error-utils.test.ts",
+    "classic/tests/string.test.ts",
+    "classic/tests/object.test.ts",
+    "classic/tests/array.test.ts",
+    "classic/tests/date.test.ts",
+    "classic/tests/stringbool.test.ts",
+    "classic/tests/string-formats.test.ts",
+    "classic/tests/refine.test.ts",
+    "mini/tests/index.test.ts"
+  ],
+  "reference_patch": "solution.patch",
+  "reference_patch_stats": {
+    "added": 10,
+    "removed": 0,
+    "files": 3
+  },
+  "new_api_surface": [
+    "errorsByPath"
+  ],
+  "hidden_test_count": 11,
+  "baseline": {
+    "total_tests": 8106,
+    "passed": 8106,
+    "files": 198
+  },
+  "commands": {
+    "setup": "pnpm install --frozen-lockfile && pnpm build",
+    "test": "pnpm exec vitest run",
+    "test_single": "pnpm exec vitest run <path>"
+  },
+  "provenance": {
+    "generator": "zod-task-factory@1.0.0",
+    "blueprint": "error-by-path",
+    "seed": 1,
+    "generated_at": "2026-11-26T12:03:37.176Z"
+  }
+}
